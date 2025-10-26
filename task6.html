@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Agency</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #222;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .box1 {
+      background-color: rgba(29, 18, 18, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      flex-wrap: wrap;
+    }
+    .box1 p {
+      color: #eee;
+      font-style: italic;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .box1 a {
+      margin-left: 25px;
+      font-size: 18px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .box1 a:hover {
+      color: orange;
+    }
+
+    /* Hero Section */
+    .box2 {
+      text-align: center;
+      background-image: url('./c1.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 20px;
+      color: whitesmoke;
+    }
+    .box2 p {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .box2 h1 {
+      font-size: 70px;
+      margin: 10px 0;
+    }
+    .box2 input {
+      padding: 15px 40px;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      border-radius: 30px;
+      font-size: 20px;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .box2 input:hover {
+      background-color: white;
+      color: black;
+    }
+
+    /* Features */
+    .box3 {
+      background-color: rgb(48, 42, 42);
+      padding: 60px 10%;
+    }
+    .box3 nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .box3 div {
+      background-color: rgb(83, 76, 76);
+      text-align: center;
+      border-radius: 15px;
+      padding: 30px 20px;
+      transition: transform 0.3s;
+    }
+    .box3 div:hover {
+      transform: translateY(-10px);
+    }
+    .box3 h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .box3 p {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    /* About Section */
+    .box5 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 80px 10%;
+      gap: 40px;
+    }
+    .box5 h1 {
+      color: rgb(230, 98, 50);
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+    .box5 p {
+      font-size: 18px;
+      line-height: 28px;
+      margin-bottom: 20px;
+    }
+    .box5 input {
+      padding: 15px 40px;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .box5 input:hover {
+      background-color: white;
+      color: black;
+    }
+    .box5 img {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    /* Destinations Section */
+    .destinations {
+      background-color: #1a1a1a;
+      padding: 80px 10%;
+      text-align: center;
+    }
+    .destinations h1 {
+      font-size: 50px;
+      color: orange;
+      margin-bottom: 50px;
+    }
+    .destination-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .destination-cards div {
+      background-color: #333;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .destination-cards div:hover {
+      transform: scale(1.05);
+    }
+    .destination-cards img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .destination-cards h3 {
+      margin: 15px 0;
+      font-size: 22px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: #302a2a;
+      padding: 80px 10%;
+      text-align: center;
+    }
+    .testimonials h1 {
+      color: orange;
+      font-size: 50px;
+      margin-bottom: 50px;
+    }
+    .testimonial-boxes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .testimonial {
+      background-color: #444;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 350px;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .testimonial h3 {
+      color: orange;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111;
+      padding: 50px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    footer div {
+      flex: 1;
+      min-width: 250px;
+    }
+    footer h3 {
+      color: orange;
+      margin-bottom: 15px;
+    }
+    footer p, footer a {
+      color: #ccc;
+      text-decoration: none;
+      line-height: 24px;
+      font-size: 15px;
+    }
+    footer a:hover {
+      color: orange;
+    }
+    .footer-bottom {
+      text-align: center;
+      background-color: #000;
+      padding: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .box1 {
+        flex-direction: column;
+        text-align: center;
+      }
+      .box1 p {
+        margin-bottom: 10px;
+      }
+      .box2 h1 {
+        font-size: 45px;
+      }
+      .box2 p {
+        font-size: 20px;
+      }
+      .box5 {
+        flex-direction: column;
+        text-align: center;
+      }
+      .box5 h1 {
+        font-size: 40px;
+      }
+      .box5 img {
+        margin-top: 20px;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="box1">
+    <p>Logo</p>
+    <div>
+      <a href="#">HOME</a>
+      <a href="#about">ABOUT US</a>
+      <a href="#destinations">DESTINATIONS</a>
+      <a href="#contact">CONTACT US</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="box2">
+    <p>Travel Agency</p>
+    <p style="font-family:fantasy; font-size: 50px;">Wanderlust</p>
+    <h1>Wonderful Tours</h1>
+    <p style="font-family: monospace; font-size: 22px;">
+      Discover, Explore & Travel with Us
+    </p>
+    <input type="submit" value="Read More">
+  </div>
+
+  <!-- Features -->
+  <div class="box3">
+    <nav>
+      <div data-aos="zoom-in">
+        <h3>Traveller Tours</h3>
+        <p>Experience exclusive packages across the globe.</p>
+      </div>
+      <div data-aos="zoom-in">
+        <h3>Explore The World</h3>
+        <p>Visit exotic destinations and hidden gems.</p>
+      </div>
+      <div data-aos="zoom-in">
+        <h3>Adventure Vacations</h3>
+        <p>Thrilling activities for adventure lovers.</p>
+      </div>
+      <div data-aos="zoom-in">
+        <h3>Luxurious Hotels</h3>
+        <p>Stay in comfort and style during your journey.</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- About Section -->
+  <div id="about" class="box5">
+    <div>
+      <h1>Good Trips Only</h1>
+      <p>
+        Explore the world with our travel experts. We provide curated experiences,
+        personalized packages, and unforgettable memories for every traveler.
+      </p>
+      <input type="submit" value="Read More">
+    </div>
+    <div>
+      <img src="./c4.jpg" data-aos="zoom-in" alt="About Us">
+    </div>
+  </div>
+
+  <!-- Destinations Section -->
+  <div id="destinations" class="destinations">
+    <h1>Popular Destinations</h1>
+    <div class="destination-cards">
+      <div data-aos="fade-up">
+        <img src="./paris.jpg" alt="Paris" />
+        <h3>Paris, France</h3>
+      </div>
+      <div data-aos="fade-up">
+        <img src="./bali.jpg" alt="Bali" />
+        <h3>Bali, Indonesia</h3>
+      </div>
+      <div data-aos="fade-up">
+        <img src="./dubai.jpg" alt="Dubai" />
+        <h3>Dubai, UAE</h3>
+      </div>
+      <div data-aos="fade-up">
+        <img src="./switzer.jpg" alt="Switzerland" />
+        <h3>Switzerland</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials">
+    <h1>What Our Clients Say</h1>
+    <div class="testimonial-boxes">
+      <div class="testimonial" data-aos="zoom-in">
+        <p>"Amazing experience! The trip was perfectly organized."</p>
+        <h3>- Sarah J.</h3>
+      </div>
+      <div class="testimonial" data-aos="zoom-in">
+        <p>"Best vacation ever. The hotel and food were excellent!"</p>
+        <h3>- Rajesh K.</h3>
+      </div>
+      <div class="testimonial" data-aos="zoom-in">
+        <p>"Very professional service and wonderful destinations."</p>
+        <h3>- Emily R.</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div>
+      <h3>About Us</h3>
+      <p>We are a global travel agency helping you discover the most beautiful destinations with ease and comfort.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Home</a><br />
+      <a href="#about">About Us</a><br />
+      <a href="#destinations">Destinations</a><br />
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h3>Contact Info</h3>
+      <p>Email: info@wanderlust.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Address: Chennai, India</p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    © 2025 Wanderlust Travel Agency | All Rights Reserved
+  </div>
+
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000 });
+  </script>
+</body>
+</html>
